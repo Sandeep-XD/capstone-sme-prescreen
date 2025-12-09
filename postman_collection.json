@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "SME Pre-Screen",
+    "_postman_id": "b4f9a6b4-5c1d-4d72-9c90-demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"applicant@bank.test\",\n  \"password\": \"Applicant123!\"\n}" },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"applicant@bank.test\",\n  \"password\": \"Applicant123!\"\n}" },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Create Application",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"sme\": {\"name\":\"Demo SME\",\"businessType\":\"trading\"},\n  \"loanType\":\"working_capital\",\n  \"amount\":500000\n}" },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Upload (local)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "pan.pdf" }] },
+        "url": "{{baseUrl}}/applications/{{applicationId}}/documents/pan"
+      }
+    },
+    {
+      "name": "Submit",
+      "request": { "method": "POST", "url": "{{baseUrl}}/applications/{{applicationId}}/submit" }
+    }
+  ],
+  "event": [],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:4000/api/v1" }]
+}
+
